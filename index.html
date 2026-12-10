@@ -1,67 +1,160 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>City Weather</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <meta
+    name="description"
+    content="WeatherNow provides current weather conditions and a five-day forecast for cities around the world."
+  >
+
+  <meta name="theme-color" content="#101827">
+
+  <title>WeatherNow - Global Weather Forecast</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
 </head>
+
 <body>
+  <main class="app-container">
 
-  <main class="weather-app">
-    <h1>City Weather</h1>
-    <p class="subtitle">Check today's weather conditions</p>
+    <header class="topbar">
+      <a href="#" class="logo">
+        <span class="logo-icon">☀</span>
+        WeatherNow
+      </a>
 
-    <div class="search-area">
-      <select id="city-select">
-        <option value=""></option>
-        <option value="new york">New York</option>
-        <option value="los angeles">Los Angeles</option>
-        <option value="chicago">Chicago</option>
-        <option value="paris">Paris</option>
-        <option value="tokyo">Tokyo</option>
-        <option value="london">London</option>
-      </select>
+      <button id="location-btn" class="location-button" type="button">
+        <span>⌖</span>
+        Use my location
+      </button>
+    </header>
 
-      <button id="get-weather-btn">Get Weather</button>
-    </div>
+    <section class="hero">
+      <p class="eyebrow">YOUR DAILY WEATHER COMPANION</p>
+      <h1>Weather made simple.</h1>
+      <p class="hero-description">
+        Find accurate weather conditions and forecasts for any city.
+      </p>
 
-    <section class="weather-card">
-      <div class="location-section">
-        <h2 id="location">—</h2>
-        <p id="weather-main">—</p>
-      </div>
+      <form id="search-form" class="search-form">
+        <span class="search-icon">⌕</span>
 
-      <img id="weather-icon" src="" alt="Weather icon">
+        <input
+          type="search"
+          id="city-input"
+          placeholder="Search city, e.g. Kathmandu"
+          aria-label="Search for a city"
+          autocomplete="off"
+          required
+        >
 
-      <div class="temperature">
-        <span id="main-temperature">—</span> °C
-      </div>
+        <button type="submit" id="search-btn">
+          Search
+        </button>
+      </form>
 
-      <div class="weather-details">
-        <div>
-          <span>Feels Like</span>
-          <strong id="feels-like">—</strong>
-        </div>
-
-        <div>
-          <span>Humidity</span>
-          <strong id="humidity">—</strong>
-        </div>
-
-        <div>
-          <span>Wind</span>
-          <strong id="wind">—</strong>
-        </div>
-
-        <div>
-          <span>Wind Gust</span>
-          <strong id="wind-gust">—</strong>
-        </div>
-      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite">
+        Loading weather...
+      </p>
     </section>
-  </main>
 
-  <script src="script.js"></script>
+    <section id="weather-content" class="weather-content" hidden>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURRENT WEATHER</p>
+          <h2 id="location-name">Kathmandu</h2>
+          <p id="current-date" class="muted"></p>
+        </div>
+
+        <div class="unit-toggle" aria-label="Temperature unit">
+          <button type="button" id="celsius-btn" class="active">°C</button>
+          <button type="button" id="fahrenheit-btn">°F</button>
+        </div>
+      </div>
+
+      <div class="current-weather-card">
+        <div class="current-main">
+          <div>
+            <p class="weather-label">CURRENT TEMPERATURE</p>
+            <div class="temperature">
+              <span id="temperature">--</span>
+              <span class="degree" id="temperature-unit">°C</span>
+            </div>
+            <h3 id="weather-description">Loading...</h3>
+            <p class="feels-like">
+              Feels like <span id="feels-like">--</span>
+            </p>
+          </div>
+
+          <div class="weather-illustration">
+            <span id="weather-icon">🌤️</span>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-card">
+            <span class="detail-icon">💧</span>
+            <div>
+              <p>Humidity</p>
+              <h3 id="humidity">--%</h3>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">💨</span>
+            <div>
+              <p>Wind Speed</p>
+              <h3 id="wind-speed">-- km/h</h3>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">🌡️</span>
+            <div>
+              <p>Feels Like</p>
+              <h3 id="feels-detail">--</h3>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <span class="detail-icon">🌧️</span>
+            <div>
+              <p>Precipitation</p>
+              <h3 id="precipitation">-- mm</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AHEAD</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+        </div>
+
+        <div id="forecast-container" class="forecast-grid"></div>
+      </section>
+
+      <p class="attribution">
+        Weather data provided by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+          Open-Meteo
+        </a>.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>WeatherNow · Built with HTML, CSS and JavaScript</p>
+      <p>Weather information is provided for general guidance.</p>
+    </footer>
+
+  </main>
 </body>
 </html>
